@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>University System</title>
+    <style>
+        table { width: 80%; border-collapse: collapse; margin: 20px auto; font-family: Arial; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #4CAF50; color: white; }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+        h2 { text-align: center; font-family: Arial; }
+    </style>
+</head>
+<body>
+
+<h2>List of Professors</h2>
+
+<div style="width: 80%; margin: 0 auto; padding: 20px; border: 1px solid #ccc; border-radius: 8px; background-color: #f9f9f9;">
+    <h3>Add New Professor</h3>
+    <form th:action="@{/view/professors/add}" method="post">
+        <input type="text" name="name" placeholder="Name" required style="padding: 8px; margin-right: 10px;">
+        <input type="email" name="email" placeholder="Email" required style="padding: 8px; margin-right: 10px;">
+        <input type="text" name="department" placeholder="Department" required style="padding: 8px; margin-right: 10px;">
+        <button type="submit" style="padding: 8px 20px; background-color: #4CAF50; color: white; border: none; cursor: pointer; border-radius: 4px;">Add</button>
+    </form>
+</div>
+
+<hr style="width: 80%; margin: 30px auto;">
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Department</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="prof : ${professorsList}">
+        <td th:text="${prof.id}">1</td>
+        <td th:text="${prof.name}">Ivan</td>
+        <td th:text="${prof.email}">ivan@mail.com</td>
+        <td th:text="${prof.department}">IT</td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
